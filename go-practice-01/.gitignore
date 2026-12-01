@@ -1,0 +1,7 @@
+/Elite_training
+/tasks.json
+/my-tasks.json
+*.tmp
+.env
+.env.*
+!.env.example
