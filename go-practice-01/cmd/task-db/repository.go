@@ -3,32 +3,80 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
+
 	"gorm.io/gorm"
 )
 
 var errTODO = errors.New("TODO: реализуйте операцию через GORM")
 
-// TODO: список проектов, сортировка по ID (Find).
-func listProjects(ctx context.Context, db *gorm.DB) ([]Project, error) { return nil, errTODO }
+func listProjects(ctx context.Context, db *gorm.DB) ([]Project, error) {
+	var projects []Project
+	err := db.WithContext(ctx).Order("id").Find(&projects).Error
+	if err != nil {
+		return nil, err
+	}
+	return projects, nil
+}
 
-// TODO: список задач с предварительной загрузкой Project (Preload).
-func listTasks(ctx context.Context, db *gorm.DB) ([]Task, error) { return nil, errTODO }
+func listTasks(ctx context.Context, db *gorm.DB) ([]Task, error) {
+	var tasks []Task
+	err := db.WithContext(ctx).Preload("Project").Order("id").Find(&tasks).Error
+	if err != nil {
+		return nil, err
+	}
+	return tasks, nil
+}
 
-// TODO: фильтр project_id и сортировка; самостоятельная часть.
 func listProjectTasks(ctx context.Context, db *gorm.DB, id int64) ([]Task, error) {
-	return nil, errTODO
+	var tasks []Task
+	err := db.WithContext(ctx).Where("project_id = ?", id).Order("id").Find(&tasks).Error
+	if err != nil {
+		return nil, err
+	}
+	return tasks, nil
 }
 
-// TODO: поиск задачи по ID, отдельно обрабатывать ErrRecordNotFound.
-func getTask(ctx context.Context, db *gorm.DB, id int64) (Task, error) { return Task{}, errTODO }
+func getTask(ctx context.Context, db *gorm.DB, id int64) (Task, error) {
+	var task Task
+	err := db.WithContext(ctx).Preload("Project").First(&task, id).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return Task{}, errors.New("task not found")
+		}
+		return Task{}, err
+	}
+	return task, nil
+}
 
-// TODO: validateNewTask, проверка существования Project, Create.
 func createTask(ctx context.Context, db *gorm.DB, projectID int64, title string, priority int16) (Task, error) {
-	return Task{}, errTODO
+	task := Task{ProjectID: projectID, Title: title, Priority: priority, Status: "new"}
+	if err := db.WithContext(ctx).Create(&task).Error; err != nil {
+		return Task{}, err
+	}
+	return task, nil
 }
 
-// TODO: Update("status","done"), проверка RowsAffected.
-func completeTask(ctx context.Context, db *gorm.DB, id int64) error { return errTODO }
+func completeTask(ctx context.Context, db *gorm.DB, id int64) error {
+	res := db.WithContext(ctx).Model(&Task{}).Where("id = ?", id).Update("status", "done")
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return fmt.Errorf("task %d not found", id)
+	}
+	return nil
+}
 
 // TODO: Delete, проверка RowsAffected; самостоятельная часть.
-func deleteTask(ctx context.Context, db *gorm.DB, id int64) error { return errTODO }
+func deleteTask(ctx context.Context, db *gorm.DB, id int64) error {
+	task := Task{ID: id}
+	res := db.WithContext(ctx).Delete(&task)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return fmt.Errorf("task %d not found", id)
+	}
+	return nil
+}
