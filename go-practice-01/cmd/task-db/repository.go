@@ -27,10 +27,9 @@ func listTasks(ctx context.Context, db *gorm.DB) ([]Task, error) {
 	}
 	return tasks, nil
 }
-
 func listProjectTasks(ctx context.Context, db *gorm.DB, id int64) ([]Task, error) {
 	var tasks []Task
-	err := db.WithContext(ctx).Where("project_id = ?", id).Order("id").Find(&tasks).Error
+	err := db.WithContext(ctx).Preload("Project").Where("project_id = ?", id).Order("id").Find(&tasks).Error
 	if err != nil {
 		return nil, err
 	}
@@ -50,8 +49,26 @@ func getTask(ctx context.Context, db *gorm.DB, id int64) (Task, error) {
 }
 
 func createTask(ctx context.Context, db *gorm.DB, projectID int64, title string, priority int16) (Task, error) {
-	task := Task{ProjectID: projectID, Title: title, Priority: priority, Status: "new"}
-	if err := db.WithContext(ctx).Create(&task).Error; err != nil {
+	title, err := validateNewTask(title, priority)
+	if err != nil {
+		return Task{}, err
+	}
+	var project Project
+	err = db.WithContext(ctx).First(&project, projectID).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return Task{}, fmt.Errorf("project %d not found", projectID)
+		}
+		return Task{}, err
+	}
+	task := Task{
+		ProjectID: projectID,
+		Title:     title,
+		Status:    "new",
+		Priority:  priority,
+	}
+	err = db.WithContext(ctx).Create(&task).Error
+	if err != nil {
 		return Task{}, err
 	}
 	return task, nil
