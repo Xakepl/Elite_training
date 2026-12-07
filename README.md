@@ -19,8 +19,8 @@
 [#Практическая работа 6](https://github.com/Xakepl/Elite_training/tree/main/go-practice-01/cmd/task-db)
 [Результаты](https://github.com/Xakepl/Elite_training/blob/main/go-practice-01/cmd/task-db/practice_06_notes.md)
 ## Практика 7:
-[#Практическая работа 7]() ```text comming soon```
-[Результаты]()
+[#Практическая работа 7](https://github.com/Xakepl/Elite_training/tree/main/go-practice-01/cmd/task-db) 
+[Результаты](https://github.com/Xakepl/Elite_training/blob/main/go-practice-01/cmd/task-db/practice_07_note.md)
 ## Практика 8:
 [#Практическая работа 8]() ```text comming soon```
 [Результаты]()
