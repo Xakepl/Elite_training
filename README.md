@@ -22,11 +22,22 @@
 [#Практическая работа 7](https://github.com/Xakepl/Elite_training/tree/main/go-practice-01/cmd/task-db) 
 [Результаты](https://github.com/Xakepl/Elite_training/blob/main/go-practice-01/cmd/task-db/practice_07_note.md)
 ## Практика 8:
-[#Практическая работа 8]() ```text comming soon```
+[#Практическая работа 8]() ```comming soon```
+[Задание](https://github.com/adyshkins/Elite_training/blob/main/practices/08-http-server/README.md)
 [Результаты]()
 ## Практика 9:
-[#Практическая работа 8]() ```text comming soon```
+[#Практическая работа 9]() ```comming soon```
 [Результаты]()
+[Задание](https://github.com/adyshkins/Elite_training/blob/main/practices/09-gin-api/README.md)
 ## Практика 10:
-[#Практическая работа 8]() ```text comming soon```
+[#Практическая работа 10]() ```comming soon```
 [Результаты]()
+[Задание](https://github.com/adyshkins/Elite_training/blob/main/practices/10-crud-api/README.md)
+## Практика 11:
+[#Практическая работа 11]() ```comming soon```
+[Результаты]()
+[Задание](https://github.com/adyshkins/Elite_training/blob/main/practices/11-architecture-testing/README.md)
+## Практика 12:
+[#Практическая работа 12]() ```comming soon```
+[Результаты]()
+[Задание](https://github.com/adyshkins/Elite_training/blob/main/practices/12-concurrency-project/README.md)
